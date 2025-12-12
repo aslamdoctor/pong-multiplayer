@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Pong - Single Player & Multiplayer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Main Menu -->
+  <div id="menu" class="screen active">
+    <div class="menu-container">
+      <h1>PONG</h1>
+      <div class="button-group">
+        <button id="singlePlayerBtn" class="menu-btn">Single Player</button>
+        <button id="multiplayerBtn" class="menu-btn">Create Multiplayer Room</button>
+        <button id="joinRoomBtn" class="menu-btn">Join Room</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Name Input Screen -->
+  <div id="nameScreen" class="screen">
+    <div class="menu-container">
+      <h2 id="nameScreenTitle">Enter Your Name</h2>
+      <input type="text" id="playerNameInput" placeholder="Player Name (2-15 chars)" maxlength="15">
+      <div class="button-group">
+        <button id="nameSubmitBtn" class="menu-btn">Continue</button>
+        <button id="nameBackBtn" class="menu-btn secondary">Back</button>
+      </div>
+      <p id="nameError" class="error-message"></p>
+    </div>
+  </div>
+
+  <!-- Join Room Screen -->
+  <div id="joinRoomScreen" class="screen">
+    <div class="menu-container">
+      <h2>Join Room</h2>
+      <input type="text" id="roomIdInput" placeholder="Room Code" maxlength="6">
+      <input type="text" id="joinPlayerNameInput" placeholder="Your Name (2-15 chars)" maxlength="15">
+      <div class="button-group">
+        <button id="joinSubmitBtn" class="menu-btn">Join</button>
+        <button id="joinBackBtn" class="menu-btn secondary">Back</button>
+      </div>
+      <p id="joinError" class="error-message"></p>
+    </div>
+  </div>
+
+  <!-- Lobby Screen -->
+  <div id="lobby" class="screen">
+    <div class="menu-container">
+      <h2>Room Created</h2>
+      <div class="room-code-container">
+        <p>Room Code:</p>
+        <div id="roomCode" class="room-code"></div>
+      </div>
+      <p id="lobbyStatus">Waiting for opponent...</p>
+      <p id="playerNameDisplay"></p>
+      <button id="lobbyBackBtn" class="menu-btn secondary">Leave Room</button>
+    </div>
+  </div>
+
+  <!-- Game Screen -->
+  <div id="gameScreen" class="screen">
+    <div id="gameInfo">
+      <div id="leftPlayerName" class="player-name">Player 1</div>
+      <div id="rightPlayerName" class="player-name">Player 2</div>
+    </div>
+    <canvas id="gameCanvas" width="800" height="600"></canvas>
+    
+    <!-- Mobile Controls -->
+    <div id="mobileControls" class="mobile-controls">
+      <button id="upBtn" class="mobile-btn">▲</button>
+      <button id="downBtn" class="mobile-btn">▼</button>
+    </div>
+  </div>
+
+  <!-- Game Over Screen -->
+  <div id="gameOverScreen" class="screen">
+    <div class="menu-container">
+      <h2 id="gameOverTitle">Game Over</h2>
+      <p id="gameOverMessage"></p>
+      <div id="playAgainSection" class="button-group">
+        <p>Play Again?</p>
+        <button id="playAgainYes" class="menu-btn">Yes</button>
+        <button id="playAgainNo" class="menu-btn secondary">No</button>
+      </div>
+      <button id="gameOverMenuBtn" class="menu-btn secondary" style="display:none;">Back to Menu</button>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>

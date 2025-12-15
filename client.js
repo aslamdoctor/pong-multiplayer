@@ -1,12 +1,12 @@
 // Game constants
 const CANVAS_WIDTH = 800;
 const CANVAS_HEIGHT = 600;
-const PADDLE_WIDTH = 10;
+const PADDLE_WIDTH = 8;
 const PADDLE_HEIGHT = 100;
-const BALL_SIZE = 10;
+const BALL_SIZE = 16;
 const PADDLE_SPEED = 7;
-const INITIAL_BALL_SPEED = 6.25;
-const BALL_SPEED_INCREMENT = 0.1875;
+const INITIAL_BALL_SPEED = 3;
+const BALL_SPEED_INCREMENT = 0.05;
 const AI_REACTION_DELAY = 16; // ms (60fps reaction)
 const AI_ERROR_MARGIN = 5; // pixels (very accurate)
 
@@ -35,8 +35,8 @@ let singlePlayerGame = {
   leftPaddle: { y: CANVAS_HEIGHT / 2 - PADDLE_HEIGHT / 2 },
   rightPaddle: { y: CANVAS_HEIGHT / 2 - PADDLE_HEIGHT / 2 },
   ball: {
-    x: CANVAS_WIDTH / 2,
-    y: CANVAS_HEIGHT / 2,
+    x: CANVAS_WIDTH / 2 - BALL_SIZE / 2,
+    y: CANVAS_HEIGHT / 2 - BALL_SIZE / 2,
     dx: INITIAL_BALL_SPEED,
     dy: INITIAL_BALL_SPEED,
     speed: INITIAL_BALL_SPEED
@@ -196,8 +196,8 @@ function startSinglePlayerGame() {
     leftPaddle: { y: CANVAS_HEIGHT / 2 - PADDLE_HEIGHT / 2 },
     rightPaddle: { y: CANVAS_HEIGHT / 2 - PADDLE_HEIGHT / 2 },
     ball: {
-      x: CANVAS_WIDTH / 2,
-      y: CANVAS_HEIGHT / 2,
+      x: CANVAS_WIDTH / 2 - BALL_SIZE / 2,
+      y: CANVAS_HEIGHT / 2 - BALL_SIZE / 2,
       dx: INITIAL_BALL_SPEED * (Math.random() > 0.5 ? 1 : -1),
       dy: INITIAL_BALL_SPEED * (Math.random() * 2 - 1),
       speed: INITIAL_BALL_SPEED
@@ -447,8 +447,11 @@ function renderSinglePlayer() {
   ctx.fillRect(0, singlePlayerGame.leftPaddle.y, PADDLE_WIDTH, PADDLE_HEIGHT);
   ctx.fillRect(CANVAS_WIDTH - PADDLE_WIDTH, singlePlayerGame.rightPaddle.y, PADDLE_WIDTH, PADDLE_HEIGHT);
   
-  // Draw ball
-  ctx.fillRect(singlePlayerGame.ball.x, singlePlayerGame.ball.y, BALL_SIZE, BALL_SIZE);
+  // Draw ball (circular)
+  ctx.fillStyle = '#fff';
+  ctx.beginPath();
+  ctx.arc(singlePlayerGame.ball.x + BALL_SIZE / 2, singlePlayerGame.ball.y + BALL_SIZE / 2, BALL_SIZE / 2, 0, Math.PI * 2);
+  ctx.fill();
 }
 
 function endSinglePlayerGame(winner) {
@@ -656,8 +659,11 @@ function renderMultiplayer() {
   ctx.fillRect(0, multiPlayerGame.paddles.left.y, PADDLE_WIDTH, PADDLE_HEIGHT);
   ctx.fillRect(CANVAS_WIDTH - PADDLE_WIDTH, multiPlayerGame.paddles.right.y, PADDLE_WIDTH, PADDLE_HEIGHT);
   
-  // Draw ball
-  ctx.fillRect(multiPlayerGame.ball.x, multiPlayerGame.ball.y, BALL_SIZE, BALL_SIZE);
+  // Draw ball (circular)
+  ctx.fillStyle = '#fff';
+  ctx.beginPath();
+  ctx.arc(multiPlayerGame.ball.x + BALL_SIZE / 2, multiPlayerGame.ball.y + BALL_SIZE / 2, BALL_SIZE / 2, 0, Math.PI * 2);
+  ctx.fill();
   } catch (error) {
     console.error('Error rendering multiplayer game:', error);
   }

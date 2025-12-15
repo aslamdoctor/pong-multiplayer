@@ -65,8 +65,8 @@ class GameRoom {
   startGame() {
     this.gameState = {
       ball: {
-        x: CANVAS_WIDTH / 2,
-        y: CANVAS_HEIGHT / 2,
+        x: CANVAS_WIDTH / 2 - BALL_SIZE / 2,
+        y: CANVAS_HEIGHT / 2 - BALL_SIZE / 2,
         dx: INITIAL_BALL_SPEED * (Math.random() > 0.5 ? 1 : -1),
         dy: INITIAL_BALL_SPEED * (Math.random() * 2 - 1),
         speed: INITIAL_BALL_SPEED
